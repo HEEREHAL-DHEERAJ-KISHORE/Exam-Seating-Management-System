@@ -1,0 +1,28 @@
+# Exam Seating Management System - Requirements
+# This file lists all required software and dependencies
+
+# Java Development Kit (JDK)
+java>=11.0.0
+
+# Apache Maven
+maven>=3.6.0
+
+# MySQL Database
+mysql>=8.0.0
+
+# Apache Tomcat (Optional - can use Maven plugin instead)
+tomcat>=9.0.0
+
+# Git (for cloning repository)
+git>=2.0.0
+
+# Node.js (for development tools, optional)
+node>=14.0.0
+
+# Python (for database setup scripts, optional)
+python>=3.7.0
+
+# Additional Tools
+# - Text Editor (VS Code, IntelliJ IDEA, Eclipse)
+# - Database Client (MySQL Workbench, phpMyAdmin)
+# - Web Browser (Chrome, Firefox, Safari)

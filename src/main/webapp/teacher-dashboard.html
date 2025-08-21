@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Exam Seating Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Exam Seating Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#students" class="nav-link">Students</a>
+                <a href="#exams" class="nav-link">Exams</a>
+                <a href="#seating" class="nav-link">Seating</a>
+                <a href="#profile" class="nav-link">Profile</a>
+                <a href="#" class="nav-link" id="logoutBtn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="dashboard-container">
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <div class="welcome-content">
+                        <h2>Welcome back, <span id="teacherName">Teacher</span>!</h2>
+                        <p>Manage your students, exams, and seating arrangements</p>
+                    </div>
+                    <div class="welcome-actions">
+                        <button class="btn btn-outline" id="refreshBtn">
+                            <i class="fas fa-sync-alt"></i>
+                            Refresh
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Quick Stats -->
+                <section class="stats-section">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalStudents">0</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalExams">0</h3>
+                                <p>Total Exams</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="upcomingExams">0</h3>
+                                <p>Upcoming Exams</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalHalls">0</h3>
+                                <p>Exam Halls</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Actions -->
+                <section class="quick-actions-section">
+                    <div class="section-header">
+                        <h2>Quick Actions</h2>
+                    </div>
+                    <div class="actions-grid">
+                        <button class="action-card" id="addStudentBtn">
+                            <i class="fas fa-user-plus"></i>
+                            <h3>Add Student</h3>
+                            <p>Register a new student</p>
+                        </button>
+                        <button class="action-card" id="createExamBtn">
+                            <i class="fas fa-calendar-plus"></i>
+                            <h3>Create Exam</h3>
+                            <p>Schedule a new exam</p>
+                        </button>
+                        <button class="action-card" id="generateSeatingBtn">
+                            <i class="fas fa-chair"></i>
+                            <h3>Generate Seating</h3>
+                            <p>Create seating arrangements</p>
+                        </button>
+                        <button class="action-card" id="manageHallsBtn">
+                            <i class="fas fa-building"></i>
+                            <h3>Manage Halls</h3>
+                            <p>Configure exam halls</p>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Students Section -->
+                <section id="students" class="students-section">
+                    <div class="section-header">
+                        <h2>Student Management</h2>
+                        <div class="section-actions">
+                            <input type="text" id="studentSearch" placeholder="Search students..." class="search-input">
+                            <select id="departmentFilter" class="filter-select">
+                                <option value="">All Departments</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Physics">Physics</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Biology">Biology</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table" id="studentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Department</th>
+                                    <th>Year</th>
+                                    <th>Semester</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody">
+                                <!-- Students will be loaded here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="no-data" id="noStudentsMessage" style="display: none;">
+                        <i class="fas fa-users"></i>
+                        <p>No students found</p>
+                    </div>
+                </section>
+
+                <!-- Exams Section -->
+                <section id="exams" class="exams-section">
+                    <div class="section-header">
+                        <h2>Exam Management</h2>
+                        <div class="section-actions">
+                            <input type="text" id="examSearch" placeholder="Search exams..." class="search-input">
+                        </div>
+                    </div>
+                    
+                    <div class="exams-grid" id="examsGrid">
+                        <!-- Exams will be loaded here dynamically -->
+                    </div>
+                    
+                    <div class="no-data" id="noExamsMessage" style="display: none;">
+                        <i class="fas fa-calendar-times"></i>
+                        <p>No exams found</p>
+                    </div>
+                </section>
+
+                <!-- Seating Section -->
+                <section id="seating" class="seating-section">
+                    <div class="section-header">
+                        <h2>Seating Management</h2>
+                    </div>
+                    
+                    <div class="seating-controls">
+                        <div class="control-group">
+                            <label for="seatingExamSelect">Select Exam:</label>
+                            <select id="seatingExamSelect" class="control-select">
+                                <option value="">Choose an exam</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="seatingDepartmentFilter">Department Filter:</label>
+                            <select id="seatingDepartmentFilter" class="control-select">
+                                <option value="">All Departments</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Physics">Physics</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Biology">Biology</option>
+                            </select>
+                        </div>
+                        <div class="control-actions">
+                            <button class="btn btn-primary" id="generateSeatingBtn2">
+                                <i class="fas fa-magic"></i>
+                                Generate Seating
+                            </button>
+                            <button class="btn btn-secondary" id="regenerateSeatingBtn">
+                                <i class="fas fa-redo"></i>
+                                Regenerate
+                            </button>
+                            <button class="btn btn-outline" id="exportSeatingBtn">
+                                <i class="fas fa-download"></i>
+                                Export
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="seating-container" id="seatingContainer">
+                        <!-- Seating information will be loaded here dynamically -->
+                    </div>
+                </section>
+
+                <!-- Profile Section -->
+                <section id="profile" class="profile-section">
+                    <div class="section-header">
+                        <h2>My Profile</h2>
+                        <button class="btn btn-outline" id="editProfileBtn">
+                            <i class="fas fa-edit"></i>
+                            Edit Profile
+                        </button>
+                    </div>
+                    
+                    <div class="profile-card">
+                        <div class="profile-info" id="profileInfo">
+                            <!-- Profile information will be loaded here dynamically -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Exam Seating Management System. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div id="addStudentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Student</h3>
+                <button class="close-btn" id="closeAddStudentBtn">&times;</button>
+            </div>
+            <form id="addStudentForm" class="modal-form">
+                <div class="form-group">
+                    <label for="studentRollNo">Roll Number</label>
+                    <input type="text" id="studentRollNo" name="rollNo" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentName">Full Name</label>
+                    <input type="text" id="studentName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentEmail">Email</label>
+                    <input type="email" id="studentEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentPassword">Password</label>
+                    <input type="password" id="studentPassword" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentDepartment">Department</label>
+                    <select id="studentDepartment" name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Biology">Biology</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentYear">Year</label>
+                        <select id="studentYear" name="year" required>
+                            <option value="">Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentSemester">Semester</label>
+                        <select id="studentSemester" name="semester" required>
+                            <option value="">Select Semester</option>
+                            <option value="1">1st Semester</option>
+                            <option value="2">2nd Semester</option>
+                            <option value="3">3rd Semester</option>
+                            <option value="4">4th Semester</option>
+                            <option value="5">5th Semester</option>
+                            <option value="6">6th Semester</option>
+                            <option value="7">7th Semester</option>
+                            <option value="8">8th Semester</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelAddStudentBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div id="editStudentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Student</h3>
+                <button class="close-btn" id="closeEditStudentBtn">&times;</button>
+            </div>
+            <form id="editStudentForm" class="modal-form">
+                <input type="hidden" id="editStudentId" name="studentId">
+                <div class="form-group">
+                    <label for="editStudentRollNo">Roll Number</label>
+                    <input type="text" id="editStudentRollNo" name="rollNo" required>
+                </div>
+                <div class="form-group">
+                    <label for="editStudentName">Full Name</label>
+                    <input type="text" id="editStudentName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="editStudentEmail">Email</label>
+                    <input type="email" id="editStudentEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="editStudentDepartment">Department</label>
+                    <select id="editStudentDepartment" name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Biology">Biology</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editStudentYear">Year</label>
+                        <select id="editStudentYear" name="year" required>
+                            <option value="">Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editStudentSemester">Semester</label>
+                        <select id="editStudentSemester" name="semester" required>
+                            <option value="">Select Semester</option>
+                            <option value="1">1st Semester</option>
+                            <option value="2">2nd Semester</option>
+                            <option value="3">3rd Semester</option>
+                            <option value="4">4th Semester</option>
+                            <option value="5">5th Semester</option>
+                            <option value="6">6th Semester</option>
+                            <option value="7">7th Semester</option>
+                            <option value="8">8th Semester</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEditStudentBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Exam Modal -->
+    <div id="createExamModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Exam</h3>
+                <button class="close-btn" id="closeCreateExamBtn">&times;</button>
+            </div>
+            <form id="createExamForm" class="modal-form">
+                <div class="form-group">
+                    <label for="examSubject">Subject</label>
+                    <input type="text" id="examSubject" name="subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="examDate">Exam Date</label>
+                    <input type="date" id="examDate" name="examDate" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="examStartTime">Start Time</label>
+                        <input type="time" id="examStartTime" name="startTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="examEndTime">End Time</label>
+                        <input type="time" id="examEndTime" name="endTime" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="examDuration">Duration (minutes)</label>
+                        <input type="number" id="examDuration" name="duration" min="30" max="480" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="examTotalMarks">Total Marks</label>
+                        <input type="number" id="examTotalMarks" name="totalMarks" min="1" max="200" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelCreateExamBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Exam</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div id="loadingModal" class="modal">
+        <div class="modal-content">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-check-circle success-icon"></i>
+                <h3>Success!</h3>
+            </div>
+            <p id="successMessage"></p>
+            <button class="btn btn-primary" id="closeSuccessBtn">Close</button>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="errorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-exclamation-circle error-icon"></i>
+                <h3>Error</h3>
+            </div>
+            <p id="errorMessage"></p>
+            <button class="btn btn-secondary" id="closeErrorBtn">Close</button>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-question-circle warning-icon"></i>
+                <h3>Confirm Action</h3>
+            </div>
+            <p id="confirmMessage"></p>
+            <div class="form-actions">
+                <button class="btn btn-secondary" id="cancelConfirmBtn">Cancel</button>
+                <button class="btn btn-danger" id="confirmActionBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/teacher-dashboard.js"></script>
+</body>
+</html>
